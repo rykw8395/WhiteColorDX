@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ddreams DXリデザイン提案 — データに住所を。</title>
+<style>
+  /* ===== Reset & Base ===== */
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; font-size: 16px; }
+  body {
+    font-family: 'Segoe UI', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif;
+    color: #e0e6ed;
+    background: #0a0e1a;
+    line-height: 1.8;
+    overflow-x: hidden;
+  }
+  img { max-width: 100%; height: auto; display: block; border-radius: 12px; }
+  a { color: #00d4ff; text-decoration: none; }
+
+  /* ===== Utility ===== */
+  .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  .section { padding: 80px 0; }
+  .section-label {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #00d4ff;
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1.4;
+    margin-bottom: 20px;
+    color: #ffffff;
+  }
+  .section-sub {
+    font-size: 1.05rem;
+    color: #94a3b8;
+    margin-bottom: 40px;
+    max-width: 760px;
+  }
+  .accent { color: #00d4ff; }
+  .accent-red { color: #ff6b6b; }
+  .accent-green { color: #51cf66; }
+  .highlight-box {
+    background: rgba(0,212,255,0.08);
+    border-left: 4px solid #00d4ff;
+    padding: 20px 24px;
+    border-radius: 0 12px 12px 0;
+    margin: 32px 0;
+  }
+  .divider {
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, #00d4ff, #7c3aed);
+    border-radius: 2px;
+    margin: 60px auto;
+  }
+
+  /* ===== Hero ===== */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: linear-gradient(160deg, #0a0e1a 0%, #1a1040 50%, #0a0e1a 100%);
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -40%; left: -20%;
+    width: 140%; height: 140%;
+    background: radial-gradient(circle at 30% 40%, rgba(0,212,255,0.08) 0%, transparent 60%),
+                radial-gradient(circle at 70% 60%, rgba(124,58,237,0.06) 0%, transparent 60%);
+    animation: heroPulse 8s ease-in-out infinite alternate;
+  }
+  @keyframes heroPulse {
+    0% { opacity: 0.6; transform: scale(1); }
+    100% { opacity: 1; transform: scale(1.05); }
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 840px; padding: 40px 24px; }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(0,212,255,0.15);
+    color: #00d4ff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 6px 18px;
+    border-radius: 20px;
+    letter-spacing: 0.08em;
+    margin-bottom: 24px;
+  }
+  .hero-title {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 900;
+    line-height: 1.3;
+    color: #fff;
+    margin-bottom: 20px;
+  }
+  .hero-title .line-accent {
+    display: block;
+    background: linear-gradient(90deg, #00d4ff, #7c3aed);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-sub {
+    font-size: 1.15rem;
+    color: #94a3b8;
+    margin-bottom: 36px;
+    line-height: 1.9;
+  }
+  .hero-img {
+    max-width: 520px;
+    margin: 0 auto;
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0,212,255,0.15);
+  }
+
+  /* ===== Fact Section ===== */
+  .fact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 24px;
+    margin: 40px 0;
+  }
+  .fact-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 28px 24px;
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .fact-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px rgba(0,212,255,0.12);
+  }
+  .fact-number {
+    font-size: 2.8rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, #00d4ff, #7c3aed);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .fact-unit { font-size: 1rem; color: #94a3b8; }
+  .fact-desc { font-size: 0.85rem; color: #64748b; margin-top: 8px; }
+
+  /* ===== Role Table ===== */
+  .role-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 32px 0;
+    font-size: 0.95rem;
+  }
+  .role-table thead th {
+    background: rgba(0,212,255,0.1);
+    color: #00d4ff;
+    padding: 14px 16px;
+    text-align: left;
+    font-weight: 700;
+    border-bottom: 2px solid rgba(0,212,255,0.2);
+  }
+  .role-table tbody td {
+    padding: 12px 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    color: #cbd5e1;
+  }
+  .role-table tbody tr:hover { background: rgba(255,255,255,0.03); }
+  .bar-meeting {
+    display: inline-block;
+    height: 10px;
+    background: linear-gradient(90deg, #ff6b6b, #ff9a76);
+    border-radius: 5px;
+    vertical-align: middle;
+  }
+  .bar-work {
+    display: inline-block;
+    height: 10px;
+    background: linear-gradient(90deg, #51cf66, #69db7c);
+    border-radius: 5px;
+    vertical-align: middle;
+  }
+
+  /* ===== Problem Cards ===== */
+  .problem-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 28px;
+    margin: 40px 0;
+  }
+  .problem-card {
+    background: rgba(255,107,107,0.05);
+    border: 1px solid rgba(255,107,107,0.15);
+    border-radius: 16px;
+    padding: 32px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .problem-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(180deg, #ff6b6b, #ff9a76);
+    border-radius: 2px;
+  }
+  .problem-card h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #ff9a76;
+    margin-bottom: 12px;
+  }
+  .problem-card p { color: #94a3b8; font-size: 0.95rem; }
+  .problem-card .problem-icon {
+    font-size: 2rem;
+    margin-bottom: 12px;
+  }
+
+  /* ===== Bridge Section ===== */
+  .bridge {
+    background: linear-gradient(180deg, rgba(0,212,255,0.04) 0%, rgba(124,58,237,0.04) 100%);
+    border-top: 1px solid rgba(0,212,255,0.1);
+    border-bottom: 1px solid rgba(124,58,237,0.1);
+  }
+  .bridge-quote {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: #fff;
+    text-align: center;
+    line-height: 1.6;
+    max-width: 720px;
+    margin: 0 auto 24px;
+  }
+  .bridge-body {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 1.05rem;
+    max-width: 680px;
+    margin: 0 auto;
+    line-height: 2;
+  }
+
+  /* ===== Before / After ===== */
+  .ba-grid {
+    display: grid;
+    grid-template-columns: 1fr 60px 1fr;
+    gap: 0;
+    align-items: stretch;
+    margin: 40px 0;
+  }
+  .ba-box {
+    border-radius: 16px;
+    padding: 36px 28px;
+    position: relative;
+  }
+  .ba-before {
+    background: rgba(255,107,107,0.06);
+    border: 1px solid rgba(255,107,107,0.15);
+  }
+  .ba-after {
+    background: rgba(81,207,102,0.06);
+    border: 1px solid rgba(81,207,102,0.15);
+  }
+  .ba-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: #7c3aed;
+  }
+  .ba-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    padding: 4px 14px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+  }
+  .ba-tag-before { background: rgba(255,107,107,0.2); color: #ff6b6b; }
+  .ba-tag-after { background: rgba(81,207,102,0.2); color: #51cf66; }
+  .ba-box h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: #fff;
+  }
+  .ba-box ul {
+    list-style: none;
+    padding: 0;
+  }
+  .ba-box ul li {
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    color: #94a3b8;
+    font-size: 0.93rem;
+    line-height: 1.7;
+  }
+  .ba-box ul li:last-child { border-bottom: none; }
+  .ba-img { margin-top: 20px; border-radius: 12px; }
+  .ba-metric {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+    padding: 16px;
+    background: rgba(255,255,255,0.03);
+    border-radius: 12px;
+  }
+  .ba-metric-num {
+    font-size: 2rem;
+    font-weight: 900;
+  }
+  .ba-metric-label { font-size: 0.85rem; color: #94a3b8; }
+
+  /* ===== Roadmap ===== */
+  .roadmap-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 28px;
+    margin: 40px 0;
+  }
+  .step-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 32px 28px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .step-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0,212,255,0.1);
+  }
+  .step-num {
+    position: absolute;
+    top: -10px; right: -5px;
+    font-size: 5rem;
+    font-weight: 900;
+    color: rgba(0,212,255,0.06);
+    line-height: 1;
+  }
+  .step-badge {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 10px;
+    margin-bottom: 14px;
+    letter-spacing: 0.1em;
+  }
+  .step-badge-1 { background: rgba(0,212,255,0.15); color: #00d4ff; }
+  .step-badge-2 { background: rgba(124,58,237,0.15); color: #a78bfa; }
+  .step-badge-3 { background: rgba(255,107,107,0.15); color: #ff9a76; }
+  .step-card h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 10px;
+  }
+  .step-card p { color: #94a3b8; font-size: 0.93rem; margin-bottom: 16px; }
+  .step-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .step-tag {
+    font-size: 0.7rem;
+    padding: 3px 10px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.06);
+    color: #64748b;
+  }
+  .step-target {
+    margin-top: 16px;
+    padding: 12px 16px;
+    background: rgba(0,212,255,0.06);
+    border-radius: 10px;
+    font-size: 0.85rem;
+    color: #00d4ff;
+    font-weight: 600;
+  }
+  .step-img { margin-top: 16px; border-radius: 10px; }
+
+  /* ===== Architecture ===== */
+  .arch-layers {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    margin: 40px 0;
+  }
+  .arch-layer {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 20px 14px;
+    text-align: center;
+  }
+  .arch-layer h4 {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #00d4ff;
+    margin-bottom: 10px;
+    letter-spacing: 0.05em;
+  }
+  .arch-layer ul {
+    list-style: none;
+    padding: 0;
+  }
+  .arch-layer ul li {
+    font-size: 0.75rem;
+    color: #94a3b8;
+    padding: 3px 0;
+  }
+
+  /* ===== Impact ===== */
+  .impact-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+    margin: 40px 0;
+  }
+  .impact-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 28px 24px;
+    text-align: center;
+    transition: transform 0.3s;
+  }
+  .impact-card:hover { transform: translateY(-4px); }
+  .impact-card h4 {
+    font-size: 0.85rem;
+    color: #94a3b8;
+    margin-bottom: 8px;
+  }
+  .impact-num {
+    font-size: 2.4rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, #51cf66, #00d4ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .impact-desc { font-size: 0.8rem; color: #64748b; margin-top: 6px; }
+
+  /* ===== Strategy ===== */
+  .strategy-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+    margin: 40px 0;
+  }
+  .strategy-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 28px 24px;
+  }
+  .strategy-card h4 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 10px;
+  }
+  .strategy-card p { font-size: 0.9rem; color: #94a3b8; }
+
+  /* ===== CTA ===== */
+  .cta {
+    text-align: center;
+    padding: 80px 24px;
+    background: linear-gradient(180deg, #0a0e1a 0%, #1a1040 100%);
+  }
+  .cta-title {
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    font-weight: 900;
+    color: #fff;
+    margin-bottom: 16px;
+  }
+  .cta-sub {
+    color: #94a3b8;
+    font-size: 1.05rem;
+    margin-bottom: 32px;
+  }
+  .cta-btn {
+    display: inline-block;
+    padding: 16px 40px;
+    background: linear-gradient(135deg, #00d4ff, #7c3aed);
+    color: #fff;
+    font-weight: 700;
+    font-size: 1rem;
+    border-radius: 30px;
+    letter-spacing: 0.05em;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .cta-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(0,212,255,0.3);
+  }
+
+  /* ===== Footer ===== */
+  .footer {
+    text-align: center;
+    padding: 32px 24px;
+    font-size: 0.8rem;
+    color: #475569;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 768px) {
+    .ba-grid { grid-template-columns: 1fr; }
+    .ba-arrow { transform: rotate(90deg); padding: 12px 0; }
+    .arch-layers { grid-template-columns: repeat(2, 1fr); }
+    .section-title { font-size: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ==============================
+     HERO
+     ============================== -->
+<section class="hero">
+  <div class="hero-content">
+    <span class="hero-badge">DX REDESIGN ROOM — SCHEDULE DATA ANALYSIS</span>
+    <h1 class="hero-title">
+      会議が多いのではない。<br>
+      <span class="line-accent">"同じ情報を何度も説明する構造"が<br>会議を生んでいる。</span>
+    </h1>
+    <p class="hero-sub">
+      NTTフィールドテクノ サービスエンジニアリング部 DXリデザイン室<br>
+      ddreamsメンバー11名 × 9ヶ月分のスケジュールデータが語る、見えない構造課題。
+    </p>
+    <img src="images/hero.png" alt="データが自動で流れる未来のワークスペース" class="hero-img">
+  </div>
+</section>
+
+<!-- ==============================
+     SECTION 1: 現状の事実提示
+     ============================== -->
+<section class="section" id="fact">
+  <div class="container">
+    <span class="section-label">第1層 — Fact</span>
+    <h2 class="section-title">11名のスケジュールを<br>9ヶ月分、解析した。</h2>
+    <p class="section-sub">
+      2025年7月〜2026年3月の約180営業日。ddreamsメンバー11名分のOutlookスケジュールデータを抽出し、
+      すべての予定を「会議系（会議・打合せ・相談・移動・エスカレーション）」と「作業系（資料作成・分析・個人作業）」に分類しました。
+      ※ 松本部門長・横田課長・小山担当部長は当期間中に別部署所属のため集計対象外としています。
+    </p>
+
+    <!-- Key Facts -->
+    <div class="fact-grid">
+      <div class="fact-card">
+        <div class="fact-number">71<span class="fact-unit">%</span></div>
+        <div class="fact-desc">勤務時間に占める<br>会議系の平均割合</div>
+      </div>
+      <div class="fact-card">
+        <div class="fact-number">5.3<span class="fact-unit">h</span></div>
+        <div class="fact-desc">1日あたりの<br>平均会議時間</div>
+      </div>
+      <div class="fact-card">
+        <div class="fact-number">2.2<span class="fact-unit">h</span></div>
+        <div class="fact-desc">1日あたりの<br>平均作業可能時間</div>
+      </div>
+      <div class="fact-card">
+        <div class="fact-number">2,400<span class="fact-unit">h/年</span></div>
+        <div class="fact-desc">チーム全体で<br>年間消費される非生産稼働</div>
+      </div>
+    </div>
+
+    <!-- Role Breakdown Table -->
+    <h3 style="font-size:1.1rem; color:#fff; margin-bottom:16px;">役職別 — 1日7.5時間の内訳</h3>
+    <table class="role-table">
+      <thead>
+        <tr>
+          <th>役職</th>
+          <th>会議系</th>
+          <th>作業系</th>
+          <th>会議占有率</th>
+          <th>内訳バー</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>部長クラス</td>
+          <td class="accent-red">7.0h</td>
+          <td class="accent-green">0.5h</td>
+          <td>93%</td>
+          <td><span class="bar-meeting" style="width:186px;"></span><span class="bar-work" style="width:14px;"></span></td>
+        </tr>
+        <tr>
+          <td>担当部長クラス</td>
+          <td class="accent-red">6.0h</td>
+          <td class="accent-green">1.5h</td>
+          <td>80%</td>
+          <td><span class="bar-meeting" style="width:160px;"></span><span class="bar-work" style="width:40px;"></span></td>
+        </tr>
+        <tr>
+          <td>課長クラス</td>
+          <td class="accent-red">5.5h</td>
+          <td class="accent-green">2.0h</td>
+          <td>73%</td>
+          <td><span class="bar-meeting" style="width:146px;"></span><span class="bar-work" style="width:54px;"></span></td>
+        </tr>
+        <tr>
+          <td>主査（企画系）</td>
+          <td class="accent-red">5.0h</td>
+          <td class="accent-green">2.5h</td>
+          <td>67%</td>
+          <td><span class="bar-meeting" style="width:134px;"></span><span class="bar-work" style="width:66px;"></span></td>
+        </tr>
+        <tr>
+          <td>主査（DX系）</td>
+          <td class="accent-red">4.0h</td>
+          <td class="accent-green">3.5h</td>
+          <td>53%</td>
+          <td><span class="bar-meeting" style="width:106px;"></span><span class="bar-work" style="width:94px;"></span></td>
+        </tr>
+      </tbody>
+    </table>
+    <p style="font-size:0.85rem; color:#64748b; margin-top:12px;">
+      <span style="display:inline-block;width:12px;height:12px;background:linear-gradient(90deg,#ff6b6b,#ff9a76);border-radius:3px;vertical-align:middle;margin-right:4px;"></span> 会議系（会議・打合せ・相談・移動・エスカレ）
+      <span style="display:inline-block;width:12px;height:12px;background:linear-gradient(90deg,#51cf66,#69db7c);border-radius:3px;vertical-align:middle;margin-left:16px;margin-right:4px;"></span> 作業系（資料作成・分析・個人作業）
+    </p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ==============================
+     SECTION 2: 課題設定（★新規追加）
+     ============================== -->
+<section class="section" id="problem">
+  <div class="container">
+    <span class="section-label">第2層 — Problem</span>
+    <h2 class="section-title">なぜ、これほどまでに<br>会議が膨らむのか。</h2>
+    <p class="section-sub">
+      スケジュールの中身を精査すると、その正体が見えてきます。問題は"会議の多さ"ではなく、会議を生み出している<strong class="accent">構造</strong>にあります。
+    </p>
+
+    <img src="images/problem-stress.png" alt="データ収集に疲弊するイメージ" style="max-width:480px; margin:0 auto 40px;">
+
+    <div class="problem-cards">
+      <!-- 課題① -->
+      <div class="problem-card">
+        <div class="problem-icon">📍</div>
+        <h3>① データの所在が "人" に依存している</h3>
+        <p>
+          「あの数字、誰が持ってる？」「最新版どこ？」——情報を得るために、人に聞き、人を探し、人の返信を待つ。
+          この<strong>"人が情報のハブになっている構造"</strong>が、すべての起点です。
+          データに住所がないため、1つの情報を取得するだけで複数人の稼働が発生しています。
+        </p>
+      </div>
+
+      <!-- 課題② -->
+      <div class="problem-card">
+        <div class="problem-icon">🔁</div>
+        <h3>② "説明のための説明" が多段化している</h3>
+        <p>
+          担当者 → 主査 → 課長 → 担当部長 → 部長。同じ内容が、レイヤーごとに微修正されながら最大5回説明されます。
+          1案件あたり最低4回の会議と4回の資料作成が発生。BM説明は月間200件超、「事前の事前」会議は月間300件超に達しています。
+        </p>
+        <img src="images/problem-stairs.png" alt="多段説明の連鎖" class="ba-img" style="max-width:400px; margin-top:16px;">
+      </div>
+
+      <!-- 課題③ -->
+      <div class="problem-card">
+        <div class="problem-icon">🌙</div>
+        <h3>③ 作業時間が "時間外" に押し出されている</h3>
+        <p>
+          日中は会議で埋まるため、資料作成や分析は18時以降に集中。これは個人の働き方の問題ではなく、
+          <strong>"情報が分散している構造の問題"</strong>です。
+          データが一箇所にあれば、「聞く・探す・待つ」のプロセス自体が不要になり、日中に作業を完結できます。
+        </p>
+      </div>
+    </div>
+
+    <div class="highlight-box">
+      <img src="images/evidence-hourglass.png" alt="砂時計と消える時間" style="max-width:280px; margin:0 auto 20px;">
+      <p style="font-size:1.1rem; color:#fff; font-weight:700; text-align:center;">
+        年間 <span class="accent" style="font-size:1.6rem;">2,400</span> 時間 ——
+        フルタイム <span class="accent" style="font-size:1.6rem;">1.5</span> 人分
+      </p>
+      <p style="text-align:center; color:#94a3b8; margin-top:8px;">
+        チーム全体で「データを探す・集める・説明する」だけに消えている稼働量です。<br>
+        これは人員不足ではなく、<strong class="accent">構造の問題</strong>です。
+      </p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ==============================
+     BRIDGE: 課題 → Before/After への接続
+     ============================== -->
+<section class="section bridge" id="bridge">
+  <div class="container" style="padding-top:60px; padding-bottom:60px;">
+    <div class="bridge-quote">
+      課題の本質は "会議の多さ" ではなく、<br>
+      <span class="accent">"データに住所がないこと"</span> です。
+    </div>
+    <div class="bridge-body">
+      データに住所ができれば——つまり、誰でも・いつでも・同じ場所から最新のデータを取得できる状態になれば——<br>
+      "聞く会議" "探す会議" "確認する会議" の大半は不要になります。<br><br>
+      では、実際にどう変わるのか。<br>
+      現状の資料作成プロセスと、データ集約後のプロセスを比較してみます。
+    </div>
+  </div>
+</section>
+
+<!-- ==============================
+     SECTION 3: Before / After
+     ============================== -->
+<section class="section" id="before-after">
+  <div class="container">
+    <span class="section-label">第3層 — Before / After</span>
+    <h2 class="section-title">資料作成プロセスは<br>こう変わる。</h2>
+
+    <div class="ba-grid">
+      <!-- BEFORE -->
+      <div class="ba-box ba-before">
+        <span class="ba-tag ba-tag-before">BEFORE — 現状</span>
+        <h3>1案件の資料作成に<br><span class="accent-red">6〜8時間 × 3日</span></h3>
+        <img src="images/before-running.png" alt="走り回ってデータ収集" class="ba-img">
+        <ul>
+          <li>Teams・メールで担当者にデータ依頼 → 返信待ち30分〜数時間</li>
+          <li>Excelの最新版を探すが、ローカル・共有フォルダ・Teams内に分散</li>
+          <li>各担当者が持つ断片データを手作業でコピペ・統合</li>
+          <li>完成した資料を主査→課長→担当部長→部長に4段階で説明</li>
+          <li>各段階で修正依頼が発生し、資料を再作成</li>
+          <li>日中は会議のため、作業は18時以降に集中</li>
+        </ul>
+        <div class="ba-metric">
+          <div class="ba-metric-num accent-red">6-8h</div>
+          <div class="ba-metric-label">実稼働 / 1案件あたり<br>完成まで平均3営業日</div>
+        </div>
+      </div>
+
+      <!-- Arrow -->
+      <div class="ba-arrow">→</div>
+
+      <!-- AFTER -->
+      <div class="ba-box ba-after">
+        <span class="ba-tag ba-tag-after">AFTER — データ集約後</span>
+        <h3>1案件の資料作成が<br><span class="accent-green">2時間 × 当日完了</span></h3>
+        <img src="images/after-cloud.png" alt="ダッシュボードから自動取得" class="ba-img">
+        <ul>
+          <li>SharePointに全データが住所化 → アクセスするだけで最新データ取得</li>
+          <li>Power Automateが定期的にデータを自動集約・更新</li>
+          <li>Power BIダッシュボードで現状をリアルタイム可視化</li>
+          <li>Copilotがドラフトを自動生成 → 重要ポイントだけ手直し</li>
+          <li>ダッシュボード共有で多段説明が1回に集約</li>
+          <li>日中の作業時間内で完結</li>
+        </ul>
+        <div class="ba-metric">
+          <div class="ba-metric-num accent-green">2h</div>
+          <div class="ba-metric-label">実稼働 / 1案件あたり<br>当日完了</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 削減効果 -->
+    <div class="highlight-box" style="text-align:center;">
+      <p style="font-size:1.1rem; color:#fff; font-weight:700;">
+        1案件あたり <span class="accent-red" style="font-size:1.4rem; text-decoration:line-through;">6〜8時間</span>
+        → <span class="accent-green" style="font-size:1.8rem;">2時間</span>
+        ｜削減率 <span class="accent" style="font-size:1.8rem;">70%</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ==============================
+     SECTION 4: ロードマップ
+     ============================== -->
+<section class="section" id="roadmap">
+  <div class="container">
+    <span class="section-label">第4層 — Roadmap</span>
+    <h2 class="section-title">3つのStepで、<br>"データの住所化" から "自動報告" へ。</h2>
+    <p class="section-sub">
+      既存のM365ライセンスを最大活用し、追加コストを抑えながら段階的にデータ基盤を構築。
+      最終的にはAzure上でデータが自動で分析・可視化・報告書化される未来を実現します。
+    </p>
+
+    <div class="roadmap-steps">
+      <!-- Step 1 -->
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <span class="step-badge step-badge-1">STEP 1 — 6ヶ月</span>
+        <h3>データの住所化<br><small style="font-weight:400; color:#94a3b8;">SharePoint Hub 構築</small></h3>
+        <p>
+          バラバラに存在するデータを SharePoint Lists / ドキュメントライブラリに集約。
+          案件進捗、BM資料、組織データ、AI/DX案件すべてに"住所"を付与します。
+          「誰かに聞く」から「見に行けば分かる」への転換。
+        </p>
+        <img src="images/step1-sharepoint.png" alt="SharePointにデータが集まる" class="step-img">
+        <div class="step-tags">
+          <span class="step-tag">SharePoint Lists</span>
+          <span class="step-tag">ドキュメントライブラリ</span>
+          <span class="step-tag">メタデータ設計</span>
+          <span class="step-tag">権限設計</span>
+        </div>
+        <div class="step-target">目標：稼働 <strong>25%</strong> 削減 → 月間 150h</div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <span class="step-badge step-badge-2">STEP 2 — 12ヶ月</span>
+        <h3>自動分析・ダッシュボード化<br><small style="font-weight:400; color:#94a3b8;">Power Platform + Copilot</small></h3>
+        <p>
+          集約したデータを Power BI で自動ダッシュボード化。
+          Power Automate で週次リマインド・データ自動収集を実装し、
+          Copilot がBM説明資料のドラフトを自動生成。人は確認・修正だけ。
+        </p>
+        <img src="images/step2-dashboard.png" alt="Power BIダッシュボード" class="step-img">
+        <div class="step-tags">
+          <span class="step-tag">Power BI</span>
+          <span class="step-tag">Power Automate</span>
+          <span class="step-tag">Copilot</span>
+          <span class="step-tag">Power Apps</span>
+        </div>
+        <div class="step-target">目標：稼働 <strong>60%</strong> 削減 → 月間 80h</div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <span class="step-badge step-badge-3">STEP 3 — 18〜24ヶ月</span>
+        <h3>完全自動報告基盤<br><small style="font-weight:400; color:#94a3b8;">Azure データ基盤</small></h3>
+        <p>
+          社内システムとのAPI連携を含むAzureデータ基盤を構築。
+          Azure OpenAI がデータを分析し、報告書・プレゼン資料を自動生成。
+          人は意思決定に集中する世界を実現します。
+        </p>
+        <img src="images/step3-azure.png" alt="Azure基盤で自動報告" class="step-img">
+        <div class="step-tags">
+          <span class="step-tag">Azure SQL</span>
+          <span class="step-tag">Azure Data Factory</span>
+          <span class="step-tag">Azure OpenAI</span>
+          <span class="step-tag">Azure AI Search</span>
+        </div>
+        <div class="step-target">目標：稼働 <strong>85%</strong> 削減 → 月間 30h</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ==============================
+     SECTION 5: アーキテクチャ
+     ============================== -->
+<section class="section" id="architecture">
+  <div class="container">
+    <span class="section-label">Architecture</span>
+    <h2 class="section-title">将来像：5層データ基盤</h2>
+    <p class="section-sub">
+      Step1のSharePointから段階的にAzureへ移行。最終的には5層構造でデータの取得・蓄積・分析・出力を完全自動化します。
+    </p>
+
+    <div class="arch-layers">
+      <div class="arch-layer">
+        <h4>Data Source</h4>
+        <ul>
+          <li>Outlook</li>
+          <li>Teams</li>
+          <li>Excel / CSV</li>
+          <li>社内システム</li>
+        </ul>
+      </div>
+      <div class="arch-layer">
+        <h4>Ingest</h4>
+        <ul>
+          <li>Power Automate</li>
+          <li>Graph API</li>
+          <li>Azure Data Factory</li>
+          <li>Logic Apps</li>
+        </ul>
+      </div>
+      <div class="arch-layer">
+        <h4>Store</h4>
+        <ul>
+          <li>SharePoint Lists</li>
+          <li>Dataverse</li>
+          <li>Azure SQL</li>
+          <li>Blob Storage</li>
+        </ul>
+      </div>
+      <div class="arch-layer">
+        <h4>AI / ML</h4>
+        <ul>
+          <li>Azure OpenAI</li>
+          <li>AI Search</li>
+          <li>Copilot Studio</li>
+          <li>Power BI AI</li>
+        </ul>
+      </div>
+      <div class="arch-layer">
+        <h4>Output</h4>
+        <ul>
+          <li>自動レポート</li>
+          <li>ダッシュボード</li>
+          <li>Teams通知</li>
+          <li>資料ドラフト</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ==============================
+     SECTION 6: インパクト
+     ============================== -->
+<section class="section" id="impact">
+  <div class="container">
+    <span class="section-label">Impact</span>
+    <h2 class="section-title">各Step完了時の削減効果</h2>
+
+    <div class="impact-cards">
+      <div class="impact-card">
+        <h4>現状</h4>
+        <div class="impact-num" style="background:linear-gradient(135deg,#ff6b6b,#ff9a76);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">200h</div>
+        <div class="impact-desc">月間の非生産的稼働</div>
+      </div>
+      <div class="impact-card">
+        <h4>Step 1 完了後</h4>
+        <div class="impact-num">150h</div>
+        <div class="impact-desc">25% 削減<br>データの住所化完了</div>
+      </div>
+      <div class="impact-card">
+        <h4>Step 2 完了後</h4>
+        <div class="impact-num">80h</div>
+        <div class="impact-desc">60% 削減<br>自動分析・ダッシュボード稼働</div>
+      </div>
+      <div class="impact-card">
+        <h4>Step 3 完了後</h4>
+        <div class="impact-num">30h</div>
+        <div class="impact-desc">85% 削減<br>完全自動報告基盤</div>
+      </div>
+    </div>
+
+    <div class="highlight-box" style="text-align:center;">
+      <p style="font-size:1.15rem; color:#fff; font-weight:700;">
+        年間創出時間：<span class="accent" style="font-size:2rem;">2,040</span> 時間
+      </p>
+      <p style="color:#94a3b8; margin-top:8px;">
+        月間170h × 12ヶ月 ＝ フルタイム約1.3人分の稼働を戦略的業務に再配分
+      </p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ==============================
+     SECTION 7: 戦略ポイント
+     ============================== -->
+<section class="section" id="strategy">
+  <div class="container">
+    <span class="section-label">Strategy</span>
+    <h2 class="section-title">実行の4原則</h2>
+
+    <div class="strategy-grid">
+      <div class="strategy-card">
+        <h4>🚀 スモールスタート</h4>
+        <p>まず1つの業務（BM説明資料）から着手。成功体験を横展開し、組織全体の巻き込みを加速させます。</p>
+      </div>
+      <div class="strategy-card">
+        <h4>💰 追加コストゼロ</h4>
+        <p>Step1・2は既存のM365ライセンスで実装可能。新たな予算取りなく、今すぐ始められます。</p>
+      </div>
+      <div class="strategy-card">
+        <h4>🤝 受け手を巻き込む</h4>
+        <p>データを「置く側」だけでなく「使う側（BM・上長）」を設計段階から参画させ、実運用に直結させます。</p>
+      </div>
+      <div class="strategy-card">
+        <h4>📦 "置く手間" ＜ "探す手間"</h4>
+        <p>データ登録の手間が、今の「人に聞いて回る手間」より確実に小さいことを体感させる仕組みを構築します。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==============================
+     CTA
+     ============================== -->
+<section class="cta" id="cta">
+  <div class="container">
+    <h2 class="cta-title">
+      すべては、<br>
+      <span class="accent">"データの住所を決めること"</span> から始まる。
+    </h2>
+    <p class="cta-sub">
+      構造を変えれば、会議は減り、時間が生まれ、人が考える仕事に集中できる。<br>
+      ddreamsの変革は、ここから始まります。
+    </p>
+    <a href="#roadmap" class="cta-btn">ロードマップを見る</a>
+  </div>
+</section>
+
+<!-- ==============================
+     FOOTER
+     ============================== -->
+<footer class="footer">
+  <div class="container">
+    <p>DXリデザイン室 — Schedule Data Analysis Report | Generated 2026.03</p>
+  </div>
+</footer>
+
+</body>
+</html>
